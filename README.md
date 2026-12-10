@@ -35,3 +35,5 @@ Irakasleak `soluzioa` adarrean argitaratzen du, pausoz pauso, saioen arabera. Pa
 - Bi pausoren arteko aldea: `git diff P8 P9` (etiketak argitaratu badira) edo commit-en bidez.
 - Blokeatuta egonez gero, eta irakasleak hala esaten badu, modulua soluzioarekin ordezkatu daiteke (**norberaren aldaketak galtzen dira**):
   `git fetch` eta gero `git checkout origin/soluzioa -- odoo-compose/addons/akademia`
+=======
+# ODOOMODULO
