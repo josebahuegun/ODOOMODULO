@@ -1,0 +1,30 @@
+services:
+  web:
+    image: odoo:19.0
+    # command: -- -d DATU_BASEAREN_IZENA -u akademia
+    depends_on:
+      - db-odoo
+    ports:
+      - "8069:8069"
+    environment:
+      - HOST=db-odoo
+      - USER=odoo
+      - PASSWORD=odoo
+    volumes:
+      - odoo-web-data:/var/lib/odoo
+      - ./addons:/mnt/extra-addons
+
+  db-odoo:
+    image: postgres:15
+    ports:
+      - "5434:5432"
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_PASSWORD=odoo
+      - POSTGRES_USER=odoo
+    volumes:
+      - odoo-db-data:/var/lib/postgresql/data
+
+volumes:
+  odoo-web-data:
+  odoo-db-data:
