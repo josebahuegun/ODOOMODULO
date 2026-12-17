@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record model="ir.ui.view" id="ikastaroa_list_view">
+        <field name="name">akademia.ikastaroa.list</field>
+        <field name="model">akademia.ikastaroa</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="arduradun_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="ikastaroa_form_view">
+        <field name="name">akademia.ikastaroa.form</field>
+        <field name="model">akademia.ikastaroa</field>
+        <field name="arch" type="xml">
+            <form string="Ikastaroa">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Ikastaroaren izena"/></h1>
+                    </div>
+                    <group>
+                        <field name="arduradun_id"/>
+                    </group>
+                    <notebook>
+                        <page string="Deskribapena">
+                            <field name="deskribapena"/>
+                        </page>
+                        <page string="Saioak">
+                            <field name="saio_idak">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="irakaslea_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Honi buruz">
+                            <p>Hau notebook erabiltzeko adibide bat da.</p>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="ikastaroa_search_view">
+        <field name="name">akademia.ikastaroa.search</field>
+        <field name="model">akademia.ikastaroa</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="deskribapena"/>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="ikastaroa_list_action">
+        <field name="name">Ikastaroak</field>
+        <field name="res_model">akademia.ikastaroa</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Sortu lehenengo ikastaroa</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_root" name="Akademia" sequence="10"/>
+    <menuitem id="ikastaroa_menu" name="Ikastaroak" parent="menu_root"
+              action="ikastaroa_list_action" sequence="10"/>
+</odoo>

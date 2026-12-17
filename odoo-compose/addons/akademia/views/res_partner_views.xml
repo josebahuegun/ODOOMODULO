@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record model="ir.ui.view" id="partner_irakaslea_form_view">
+        <field name="name">res.partner.form.akademia</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Akademia">
+                    <group>
+                        <field name="irakaslea"/>
+                        <field name="saio_idak"/>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="kontaktu_list_action">
+        <field name="name">Kontaktuak</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="kontaktu_kategoria_list_action">
+        <field name="name">Kontaktu etiketak</field>
+        <field name="res_model">res.partner.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="konfigurazio_menu" name="Konfigurazioa"
+              parent="menu_root" sequence="90"/>
+    <menuitem id="kontaktu_menu" name="Kontaktuak"
+              parent="konfigurazio_menu" action="kontaktu_list_action"/>
+    <menuitem id="kontaktu_kategoria_menu" name="Kontaktu etiketak"
+              parent="konfigurazio_menu" action="kontaktu_kategoria_list_action"/>
+</odoo>

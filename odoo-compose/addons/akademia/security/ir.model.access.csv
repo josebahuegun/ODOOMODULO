@@ -1,2 +1,3 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_akademia_akademia,akademia.akademia,model_akademia_akademia,base.group_user,1,1,1,1
+access_akademia_ikastaroa,akademia.ikastaroa,model_akademia_ikastaroa,base.group_user,1,1,1,1
+access_akademia_saioa,akademia.saioa,model_akademia_saioa,base.group_user,1,1,1,1

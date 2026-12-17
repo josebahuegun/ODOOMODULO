@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record model="res.partner.category" id="monitorea1">
+        <field name="name">Monitorea / 1 maila</field>
+    </record>
+    <record model="res.partner.category" id="monitorea2">
+        <field name="name">Monitorea / 2 maila</field>
+    </record>
+</odoo>

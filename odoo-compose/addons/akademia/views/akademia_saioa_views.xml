@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record model="ir.ui.view" id="saioa_list_view">
+        <field name="name">akademia.saioa.list</field>
+        <field name="model">akademia.saioa</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="ikastaroa_id"/>
+                <field name="irakaslea_id"/>
+                <field name="hasiera_data"/>
+                <field name="iraupena"/>
+                <field name="ikasleak"/>
+                <field name="bertaratutako_ikasleak" widget="progressbar"/>
+                <field name="aktibo"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="saioa_form_view">
+        <field name="name">akademia.saioa.form</field>
+        <field name="model">akademia.saioa</field>
+        <field name="arch" type="xml">
+            <form string="Saioa">
+                <header>
+                    <button name="action_baieztatu" type="object" string="Baieztatu"
+                            class="oe_highlight" invisible="state != 'zirriborroa'"/>
+                    <button name="action_eginda" type="object" string="Markatu eginda"
+                            class="oe_highlight" invisible="state != 'baieztatuta'"/>
+                    <button name="action_zirriborroa" type="object" string="Zirriborrora itzuli"
+                            invisible="state == 'zirriborroa'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Orokorra">
+                            <field name="ikastaroa_id"/>
+                            <field name="name"/>
+                            <field name="irakaslea_id"/>
+                            <field name="aktibo"/>
+                        </group>
+                        <group string="Datak eta asistentzia">
+                            <field name="hasiera_data"/>
+                            <field name="iraupena"/>
+                            <field name="ikasleak"/>
+                            <field name="bertaratutako_ikasleak" widget="progressbar"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Ikasleak">
+                            <field name="ikasle_idak"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="saioa_list_action">
+        <field name="name">Saioak</field>
+        <field name="res_model">akademia.saioa</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="saioa_menu" name="Saioak"
+              parent="menu_root" action="saioa_list_action"
+              sequence="20"/>
+</odoo>

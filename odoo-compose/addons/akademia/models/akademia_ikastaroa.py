@@ -1,17 +1,13 @@
-from odoo import models, fields, api
+from odoo import fields, models
 
 
-class akademia(models.Model):
-     _name = 'akademia.akademia'
-     _description = 'akademia.akademia'
+class Ikastaroa(models.Model):
+    _name = 'akademia.ikastaroa'
+    _description = 'Ikastaroa'
 
-     name = fields.Char()
-     value = fields.Integer()
-     value2 = fields.Float(compute="_value_pc", store=True)
-     description = fields.Text()
-
-     @api.depends('value')
-     def _value_pc(self):
-         for record in self:
-             record.value2 = float(record.value) / 100
-
+    name = fields.Char(string="Izena", required=True)
+    deskribapena = fields.Text(string="Deskribapena")
+    arduradun_id = fields.Many2one(
+        'res.users', string="Arduraduna", ondelete='set null', index=True)
+    saio_idak = fields.One2many(
+        'akademia.saioa', 'ikastaroa_id', string="Saioak")
